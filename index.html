@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shivam Mishra — DSA &amp; Technical Trainer</title>
+  <meta name="description" content="Shivam Mishra — DSA &amp; Technical Trainer, MCA Candidate at NIT Kurukshetra (2024–2027). Competitive Programmer, Linux/HPC Instructor, and Creator of CodeSpardha." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --ink-body: #334155;
+      --ink-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --dark-bg: #0f172a;
+      --dark-surface: #1e293b;
+      --dark-border: #334155;
+      --dark-ink: #f8fafc;
+      --dark-muted: #94a3b8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background-color: var(--bg);
+      color: var(--ink-body);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--dark-bg);
+      border-bottom: 1px solid var(--dark-border);
+      font-size: 0.875rem;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: var(--mono);
+      font-weight: 600;
+      color: var(--dark-ink);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--dark-muted);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--dark-ink);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      padding: 3.5rem 0 3.25rem;
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .hero-kicker {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: #93c5fd;
+      letter-spacing: 0.02em;
+      margin: 0 0 0.6rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--dark-ink);
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 1.25rem;
+      font-size: 1.125rem;
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+
+    .hero-pitch {
+      margin: 0 0 1.75rem;
+      max-width: 720px;
+      color: #94a3b8;
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.05rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .btn-outline-dark {
+      background: var(--dark-surface);
+      color: var(--dark-ink);
+      border-color: var(--dark-border);
+    }
+
+    .btn-outline-dark:hover {
+      border-color: #64748b;
+      color: #ffffff;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.5rem;
+      font-size: 0.9rem;
+      color: var(--dark-muted);
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--dark-border);
+    }
+
+    .contact-row a {
+      color: #e2e8f0;
+    }
+
+    .contact-row a:hover {
+      color: #93c5fd;
+    }
+
+    .contact-label {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--dark-muted);
+      margin-right: 0.35rem;
+    }
+
+    /* Stats Strip */
+    .stats-section {
+      padding: 1.75rem 0 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+    }
+
+    .stat-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* Main Sections */
+    main {
+      padding: 1.5rem 0 3.5rem;
+    }
+
+    section.content-section {
+      padding: 2.25rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section.content-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.35rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .section-tag {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .card-stack {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.35rem 1.5rem;
+    }
+
+    .card-featured {
+      border-left: 4px solid var(--accent);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .card-meta {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .card-org {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      margin: 0;
+    }
+
+    .clean-list {
+      margin: 0.4rem 0 0;
+      padding-left: 1.2rem;
+    }
+
+    .clean-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    .clean-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem 1.25rem;
+    }
+
+    .skill-group h3 {
+      margin: 0 0 0.75rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 0.25rem 0.55rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.75rem 0;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero {
+        padding: 2.5rem 0 2.25rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 1.1rem 1.15rem;
+      }
+    }
+
+    /* Print */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 11pt;
+      }
+
+      .topbar, .hero-actions {
+        display: none;
+      }
+
+      .hero {
+        background: #ffffff;
+        color: #000000;
+        padding: 0 0 1rem;
+        border-bottom: 1.5px solid #000000;
+      }
+
+      .hero h1, .hero-subtitle, .hero-pitch, .contact-row a {
+        color: #000000;
+      }
+
+      .hero-kicker {
+        color: #333333;
+      }
+
+      .card, .stat-card, .skill-group {
+        border: 1px solid #cccccc;
+        break-inside: avoid;
+      }
+
+      a {
+        color: #000000;
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <span class="brand">shivamrkm.github.io</span>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#teaching">Teaching</a>
+        <a href="#codespardha">CodeSpardha</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#skills">Skills</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <p class="hero-kicker">PORTFOLIO &amp; LIVE RESUME</p>
+      <h1>Shivam Mishra</h1>
+      <p class="hero-subtitle">DSA &amp; Technical Trainer | MCA Candidate, NIT Kurukshetra (2024–2027)</p>
+      <p class="hero-pitch">
+        Competitive programmer and systems-focused educator mentoring university students in Data Structures, Algorithms, and Linux fundamentals—backed by hands-on experience designing and operating proctored examination and coding contest infrastructure.
+      </p>
+
+      <div class="hero-actions">
+        <!-- Replace href="#" with your PDF path (e.g. href="./Shivam_Mishra_Resume.pdf" download) when ready -->
+        <a class="btn btn-primary" href="#" title="Resume PDF placeholder — link your PDF file here">Download Resume (PDF)</a>
+        <a class="btn btn-outline-dark" href="https://contest.codespardha.me" target="_blank" rel="noopener noreferrer">CodeSpardha Platform</a>
+        <a class="btn btn-outline-dark" href="https://github.com/shivamrkm" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+
+      <div class="contact-row">
+        <span><span class="contact-label">EMAIL</span><a href="mailto:i.shivamrkm@gmail.com">i.shivamrkm@gmail.com</a></span>
+        <span><span class="contact-label">PHONE</span><a href="tel:+919599528539">+91 9599528539</a></span>
+        <span><span class="contact-label">LEETCODE</span><a href="https://leetcode.com/u/shivamrkm/" target="_blank" rel="noopener noreferrer">leetcode.com/u/shivamrkm</a></span>
+        <span><span class="contact-label">CODEFORCES</span><a href="https://codeforces.com/profile/shivamrkm" target="_blank" rel="noopener noreferrer">codeforces.com/profile/shivamrkm</a></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-section" aria-label="Key Credentials">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">LeetCode Knight (1932)</div>
+          <div class="stat-label">Competitive Problem Solving</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">Codeforces Specialist (1400+)</div>
+          <div class="stat-label">Algorithmic Contests</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">MCA 8.77 (NIT KKR) | BCA 9.12 (DSEU)</div>
+          <div class="stat-label">Academic Standing (CGPA)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">1st Prize (INR 1,00,000)</div>
+          <div class="stat-label">5G &amp; Beyond Hackathon</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="teaching" class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">Teaching, Mentorship &amp; Leadership</h2>
+        <span class="section-tag">Academic &amp; Workshop Instruction</span>
+      </div>
+
+      <div class="card-stack">
+        <article class="card">
+          <div class="card-head">
+            <h3 class="card-title">President, Department Technical Society</h3>
+            <span class="card-meta">NIT Kurukshetra</span>
+          </div>
+          <p>
+            Organized technical learning events and coding contests, and mentored junior batches in Data Structures &amp; Algorithms (DSA), competitive programming, and Linux fundamentals.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3 class="card-title">Guest Speaker / Workshop Instructor</h3>
+            <span class="card-meta">PIET, Jaipur</span>
+          </div>
+          <div class="card-org">Poornima Institute of Engineering and Technology (PIET)</div>
+          <p>
+            Delivered a hands-on seminar on Linux administration, OpenMPI, parallel processing, and building Beowulf HPC clusters from commodity lab PCs to handle CPU-intensive workloads competitively against Xeon-class processors.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="codespardha" class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">Platform &amp; Exam Execution — CodeSpardha</h2>
+        <span class="section-tag"><a href="https://contest.codespardha.me" target="_blank" rel="noopener noreferrer">contest.codespardha.me</a></span>
+      </div>
+
+      <article class="card card-featured">
+        <div class="card-head">
+          <h3 class="card-title">Proctored Coding &amp; Examination Infrastructure</h3>
+          <span class="card-meta">24 Lab Nodes · SEB Lockdown</span>
+        </div>
+        <ul class="clean-list">
+          <li>Designed, built, and managed live servers for <a href="https://contest.codespardha.me" target="_blank" rel="noopener noreferrer">CodeSpardha</a>.</li>
+          <li>Hosted proctored departmental coding contests for placement OA readiness and competitive programming culture.</li>
+          <li>Conducted the official Design and Analysis of Algorithms (DAA) computer-based examination with Safe Exam Browser (SEB) lockdown and an automated AI-based evaluation and feedback pipeline across 24 lab nodes.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="achievements" class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">Major Achievements</h2>
+        <span class="section-tag">National Recognition &amp; Community</span>
+      </div>
+
+      <div class="card-stack">
+        <article class="card">
+          <div class="card-head">
+            <h3 class="card-title">Team Lead &amp; 1st Prize Winner (INR 1,00,000) — 5G &amp; Beyond Hackathon</h3>
+            <span class="card-meta">IMC 2023 Selection</span>
+          </div>
+          <div class="card-org">DoT / TCOE India, Ministry of Communications</div>
+          <p>
+            Led a 4-member team competing against startups to build an edge-AI assistive device for visually impaired users; selected to present at India Mobile Congress (IMC) 2023.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3 class="card-title">Cloud Facilitator</h3>
+            <span class="card-meta">50+ Students Trained</span>
+          </div>
+          <div class="card-org">Google Developer Student Club (GDSC)</div>
+          <p>
+            Conducted cloud and backend workshops for 50+ students.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">Core Technical &amp; Teaching Skills</h2>
+        <span class="section-tag">Languages · CS Theory · Systems</span>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <ul class="pill-list">
+            <li class="pill">Python (4+ yrs)</li>
+            <li class="pill">Go</li>
+            <li class="pill">SQL</li>
+            <li class="pill">Bash / Shell Scripting</li>
+            <li class="pill">C / C++ (working knowledge)</li>
+            <li class="pill">JavaScript / TypeScript</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Core CS</h3>
+          <ul class="pill-list">
+            <li class="pill">Data Structures &amp; Algorithms (DSA)</li>
+            <li class="pill">Design &amp; Analysis of Algorithms (DAA)</li>
+            <li class="pill">Operating Systems</li>
+            <li class="pill">Linux Administration</li>
+            <li class="pill">SQL &amp; DBMS</li>
+            <li class="pill">Distributed Systems</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Systems &amp; Infra</h3>
+          <ul class="pill-list">
+            <li class="pill">Linux Servers (Debian / Ubuntu / Arch)</li>
+            <li class="pill">OpenMPI</li>
+            <li class="pill">SLURM</li>
+            <li class="pill">Beowulf Clusters</li>
+            <li class="pill">Docker</li>
+            <li class="pill">Safe Exam Browser (SEB)</li>
+            <li class="pill">Git</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Shivam Mishra · NIT Kurukshetra (MCA 2024–2027)</span>
+      <div class="footer-links">
+        <a href="https://contest.codespardha.me" target="_blank" rel="noopener noreferrer">CodeSpardha</a>
+        <a href="https://github.com/shivamrkm" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://leetcode.com/u/shivamrkm/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+        <a href="https://codeforces.com/profile/shivamrkm" target="_blank" rel="noopener noreferrer">Codeforces</a>
+        <a href="mailto:i.shivamrkm@gmail.com">i.shivamrkm@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
